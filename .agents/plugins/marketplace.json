@@ -1,0 +1,32 @@
+{
+  "name": "ai-study-local",
+  "interface": {
+    "displayName": "AI 专业期末学习工坊"
+  },
+  "plugins": [
+    {
+      "name": "ai-finals-coach",
+      "source": { "source": "local", "path": "./ai-finals-coach" },
+      "policy": { "installation": "AVAILABLE", "authentication": "ON_INSTALL" },
+      "category": "Education & Research"
+    },
+    {
+      "name": "ai-paper-reader",
+      "source": { "source": "local", "path": "./ai-paper-reader" },
+      "policy": { "installation": "AVAILABLE", "authentication": "ON_INSTALL" },
+      "category": "Education & Research"
+    },
+    {
+      "name": "ai-flashcard-forge",
+      "source": { "source": "local", "path": "./ai-flashcard-forge" },
+      "policy": { "installation": "AVAILABLE", "authentication": "ON_INSTALL" },
+      "category": "Education & Research"
+    },
+    {
+      "name": "ai-math-visualizer",
+      "source": { "source": "local", "path": "./ai-math-visualizer" },
+      "policy": { "installation": "AVAILABLE", "authentication": "ON_INSTALL" },
+      "category": "Education & Research"
+    }
+  ]
+}

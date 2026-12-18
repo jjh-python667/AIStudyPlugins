@@ -1,0 +1,24 @@
+{
+  "name": "ai-flashcard-forge",
+  "version": "1.0.0",
+  "description": "期末闪卡与错题复刷工坊：将讲义、笔记和错题一键转成支持 KaTeX 数学公式的离线交互式刷题网页 + Anki 标准 .tsv 牌组，联动错题本实现考前高危知识点精准复刷。",
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "期末闪卡 & 错题工坊",
+    "shortDescription": "一键生成带 LaTeX 公式的交互式刷题网页、Anki 牌组与错题本。",
+    "longDescription": "把课程 PPT/PDF、笔记或错题本自动提炼成高质量主动回忆（Active Recall）卡片：同时产出可导入 Anki 的 .tsv 文件与双击即可浏览器离线刷题的高颜值交互网页（内置 KaTeX 公式渲染、空格翻卡、1/2/3 自评过滤与本地进度记忆）。",
+    "developerName": "Local AI Study Studio",
+    "category": "Education & Research",
+    "capabilities": ["Interactive", "Write"],
+    "defaultPrompt": [
+      "把我这份深度学习讲义做成 25 张带公式推导的期末复习闪卡网页和 Anki 牌组",
+      "把我的期末错题本里所有熟练度 ≤ 2 的高危错题打包成一个考前急救刷题网页",
+      "帮我录入一道机器学习错题到错题本，并给 2 道同类型变式练习题"
+    ],
+    "brandColor": "#059669",
+    "composerIcon": "./assets/icon.svg",
+    "logo": "./assets/icon.svg"
+  },
+  "license": "MIT",
+  "keywords": ["flashcards", "anki", "katex", "mistakes", "active-recall", "finals"]
+}

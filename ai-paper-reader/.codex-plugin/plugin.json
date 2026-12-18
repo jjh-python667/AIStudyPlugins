@@ -1,0 +1,24 @@
+{
+  "name": "ai-paper-reader",
+  "version": "1.0.0",
+  "description": "AI 论文精读与复现助手：三遍精读法拆解经典与前沿 arXiv 论文、核对核心公式推导、用 Context7 查证 PyTorch API 并生成最小可运行复现代码与 BibTeX 笔记。",
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "AI 论文精读与复现",
+    "shortDescription": "arXiv 论文检索、三遍精读、公式推导与最小 PyTorch 复现。",
+    "longDescription": "专为人工智能专业学生打造：结合 arXiv MCP 与 Context7 文档库，支持按论文名/ID 检索下载论文，生成架构总览、逐公式符号拆解与数值验算、最小可运行 PyTorch 核心模块代码，以及标准 BibTeX 引用与结构化精读笔记。",
+    "developerName": "Local AI Study Studio",
+    "category": "Education & Research",
+    "capabilities": ["Interactive", "Read", "Write"],
+    "defaultPrompt": [
+      "在 arXiv 上检索并精读 Attention Is All You Need (1706.03762)，拆解核心公式并用 PyTorch 写最小多头注意力实现",
+      "读取我本地这篇论文 PDF，用三遍精读法总结动机、方法、关键公式、消融实验和局限性",
+      "对比 LoRA、DPO 与 GRPO 的核心目标函数，给出公式推导和 BibTeX 引用"
+    ],
+    "brandColor": "#7C3AED",
+    "composerIcon": "./assets/icon.svg",
+    "logo": "./assets/icon.svg"
+  },
+  "license": "MIT",
+  "keywords": ["arxiv", "paper", "research", "pytorch", "bibtex", "ai"]
+}

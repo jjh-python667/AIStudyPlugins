@@ -1,0 +1,14 @@
+{
+  "mcpServers": {
+    "ai-study-tools": {
+      "cwd": ".",
+      "command": "node",
+      "args": [
+        "./runtime/ai-study-mcp.mjs"
+      ],
+      "env_vars": [
+        "AI_STUDY_ROOT"
+      ]
+    }
+  }
+}

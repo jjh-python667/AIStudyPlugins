@@ -1,0 +1,24 @@
+{
+  "name": "ai-math-visualizer",
+  "version": "1.0.0",
+  "description": "AI 算法与数学公式可视化图解工坊：将反向传播计算图、Transformer Attention 维度流、SVM 最大间隔、优化器轨迹、概率分布、MDP 值迭代与 A* 搜索树画成高清 PNG / 交互 HTML 图解。",
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "AI 算法与公式可视化",
+    "shortDescription": "把难懂的 AI 算法、矩阵维度流与数学推导画成直观图解。",
+    "longDescription": "借助本地 Python (matplotlib/numpy/sympy) 与交互式 HTML/SVG，把人工智能专业最容易混淆的抽象概念（计算图梯度回传、Multi-Head Attention 形状流、CNN 感受野、梯度下降 vs Momentum vs Adam、ROC/PR 曲线、SVM 核映射、A* 搜索树）变成一眼看懂的高清图解和可调参动态演示。",
+    "developerName": "Local AI Study Studio",
+    "category": "Education & Research",
+    "capabilities": ["Interactive", "Write"],
+    "defaultPrompt": [
+      "画一张高清对比图：SGD、Momentum、RMSProp、Adam 在病态椭圆等高线上的优化轨迹，并讲清考场简答题要点",
+      "做一个交互式 HTML 页面，可视化演示 Transformer Multi-Head Self-Attention 的 Q/K/V 矩阵维度变化与 Softmax 权重",
+      "用 SymPy 推导并用 Matplotlib 画出 Softmax + 交叉熵损失的梯度曲线和数值稳定性技巧"
+    ],
+    "brandColor": "#D97706",
+    "composerIcon": "./assets/icon.svg",
+    "logo": "./assets/icon.svg"
+  },
+  "license": "MIT",
+  "keywords": ["visualization", "math", "matplotlib", "sympy", "deep-learning", "algorithms"]
+}

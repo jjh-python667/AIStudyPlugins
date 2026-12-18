@@ -1,0 +1,20 @@
+# Dependencies & caches
+node_modules/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Secrets & local overrides
+.env
+.env.*
+!.env.example
+*.local.json
+
+# OS & editor artifacts
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.log
+*.tmp
+*.bak

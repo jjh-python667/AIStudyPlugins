@@ -1,0 +1,25 @@
+{
+  "name": "ai-finals-coach",
+  "version": "1.0.0",
+  "description": "人工智能专业期末冲刺教练：支持 PDF/PPTX/Notebook 讲义自动拆解考点、苏格拉底式逐题抽背、Python SymPy/NumPy 强制数学验算、arXiv 检索、交互闪卡生成与错题本管理。",
+  "mcpServers": "./.mcp.json",
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "AI 期末冲刺教练",
+    "shortDescription": "AI 专业期末复习、考点拆解、Python 验算推导与模拟出题。",
+    "longDescription": "面向人工智能专业期末周的全栈复习插件：内置本地学习工具 MCP（解析 PDF/PPTX/DOCX/Jupyter 讲义、arXiv 检索、维基概念查证、离线交互闪卡网页生成、持久化错题本），并强制用 SymPy/NumPy 验算矩阵微积分、概率推导、最优化与神经网络手算题，杜绝算术幻觉。",
+    "developerName": "Local AI Study Studio",
+    "category": "Education & Research",
+    "capabilities": ["Interactive", "Read", "Write"],
+    "defaultPrompt": [
+      "读取我这份课程 PPT/PDF，提炼期末高频考点、必背公式表和 10 道高危易错题",
+      "按人工智能专业期末难度，给我出一套深度学习/机器学习计算与推导模拟卷，并用 Python 验算每题答案",
+      "查看我的期末错题本，按熟练度从低到高带我逐题抽背复盘"
+    ],
+    "brandColor": "#2563EB",
+    "composerIcon": "./assets/icon.svg",
+    "logo": "./assets/icon.svg"
+  },
+  "license": "MIT",
+  "keywords": ["ai", "finals", "study", "math", "machine-learning", "deep-learning", "exam"]
+}
