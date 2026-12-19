@@ -7,7 +7,8 @@
         "./runtime/ai-study-mcp.mjs"
       ],
       "env_vars": [
-        "AI_STUDY_ROOT"
+        "AI_STUDY_ROOT",
+        "AI_STUDY_WORKBENCH"
       ]
     }
   }

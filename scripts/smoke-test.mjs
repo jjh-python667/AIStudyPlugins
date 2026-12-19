@@ -14,25 +14,7 @@ import { fileURLToPath, pathToFileURL } from "node:url";
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const MCP_SCRIPT = path.join(ROOT, "ai-finals-coach", "runtime", "ai-study-mcp.mjs");
 
-// 1. Validate marketplace & all plugin manifests
-const marketplace = JSON.parse(readFileSync(path.join(ROOT, ".agents", "plugins", "marketplace.json"), "utf8"));
-assert.equal(marketplace.plugins.length, 4, "expected 4 plugins in marketplace.json");
-for (const entry of marketplace.plugins) {
-  const pluginDir = path.resolve(ROOT, entry.source.path);
-  const manifestPath = path.join(pluginDir, ".codex-plugin", "plugin.json");
-  assert.ok(existsSync(manifestPath), `missing manifest: ${manifestPath}`);
-  const manifest = JSON.parse(readFileSync(manifestPath, "utf8"));
-  assert.equal(manifest.name, entry.name);
-  assert.ok(existsSync(path.join(pluginDir, manifest.interface.logo)), `missing logo for ${entry.name}`);
-  if (manifest.mcpServers) {
-    const mcpCfgPath = path.join(pluginDir, manifest.mcpServers);
-    assert.ok(existsSync(mcpCfgPath), `missing mcp config: ${mcpCfgPath}`);
-    const mcpCfg = JSON.parse(readFileSync(mcpCfgPath, "utf8"));
-    const srv = mcpCfg.mcpServers?.["ai-study-tools"];
-    assert.ok(srv, "missing ai-study-tools MCP entry");
-    assert.ok(existsSync(path.resolve(pluginDir, srv.args[0])), "MCP script path does not resolve from plugin dir");
-  }
-}
+import "./check-manifests.mjs";
 
 // 2. Spawn ai-study-mcp.mjs with isolated temp AI_STUDY_ROOT
 const tmpRoot = mkdtempSync(path.join(os.tmpdir(), "ai-study-mcp-smoke-"));
@@ -92,6 +74,7 @@ function assertOfflineHtml(htmlText, label) {
 try {
   const initResp = await callRpc("initialize", { protocolVersion: "2024-11-05" });
   assert.equal(initResp.result.serverInfo.name, "ai-study-tools");
+  assert.equal(initResp.result.serverInfo.version, "1.1.0");
 
   const pingResp = await callRpc("ping");
   assert.deepEqual(pingResp.result, {});
@@ -308,7 +291,7 @@ try {
   assert.equal(delOut2.total, 0);
 
   // Paired install: drive the real stdio MCP and a separate StudyStore in one temp root.
-  const app = path.resolve(ROOT, "../../Study/app");
+  const app = path.resolve(process.env.AI_STUDY_WORKBENCH || path.resolve(ROOT, "../../Study"), "app");
   if (existsSync(path.join(app, "lib/store.mjs"))) {
     const io = "study-files.mjs";
     assert.equal(readFileSync(path.join(app, "lib", io), "utf8").replace(/\r\n/g, "\n"),

@@ -1,6 +1,6 @@
 {
   "name": "ai-paper-reader",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "AI 论文精读与复现助手：三遍精读法拆解经典与前沿 arXiv 论文、核对核心公式推导、用 Context7 查证 PyTorch API 并生成最小可运行复现代码与 BibTeX 笔记。",
   "skills": "./skills/",
   "interface": {

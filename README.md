@@ -1,100 +1,119 @@
-# AI 专业学习插件工坊 · AI Study Plugins
+# AIStudyPlugins · AI 专业学习插件工坊
 
-面向人工智能专业本科生（机器学习、深度学习、概率统计、矩阵论、最优化、算法与论文精读）的本地 Agent 插件套件与零依赖 MCP 工具集。
+[![CI](https://github.com/jjh-python667/AIStudyPlugins/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/jjh-python667/AIStudyPlugins/actions/workflows/ci.yml)
+[![License MIT](https://img.shields.io/badge/license-MIT-238636.svg)](LICENSE)
+[![Node.js 22 and 24](https://img.shields.io/badge/Node.js-22%20%7C%2024-43853d.svg)](.github/workflows/ci.yml)
 
-*A local-first suite of 4 AI undergraduate study plugins and a zero-dependency Node.js MCP server (`ai-study-tools` v1.1) for lecture extraction, active-recall flashcards, FSRS-5 workbench sync, mistake tracking, and arXiv/Wikipedia research.*
+用 **4 个学习插件、6 个 MCP 工具**将讲义变成可复习的闪卡，把模拟考中的错题整理成下一轮练习。可以独立使用，也可以与 [AI 期末冲刺工作台](https://github.com/jjh-python667/ai-finals-workbench) 共享学习目录。
 
-> **配套本地工作台**：与 [**`jjh-python667/ai-finals-workbench`**](https://github.com/jjh-python667/ai-finals-workbench)（零依赖 Node.js + FSRS-5 间隔重复 + 离线 KaTeX + 限时模拟考与错题闭环）无缝共享同一 `$AI_STUDY_ROOT` 目录。
+*Four study plugins and a local stdio MCP server. Extract lecture notes, build Anki and HTML decks, and track mistakes with optional FSRS-5 workbench integration.*
 
----
+[插件市场索引](.agents/plugins/marketplace.json) · [MCP 入口](ai-finals-coach/.mcp.json) · [更新日志](CHANGELOG.md) · [报告问题](https://github.com/jjh-python667/AIStudyPlugins/issues/new/choose)
 
-## 包含插件 · Included Plugins
+## 克隆与自检
 
-| 插件目录 | 显示名称 | 核心能力 |
-| :--- | :--- | :--- |
-| [`ai-finals-coach/`](./ai-finals-coach) | **AI 期末冲刺教练** | 讲义解析、考点与公式速查、SymPy/NumPy 强制数值验算、苏格拉底式逐题抽背，并内置 `ai-study-tools` MCP 服务 |
-| [`ai-paper-reader/`](./ai-paper-reader) | **AI 论文精读与复现** | arXiv 文献检索与 BibTeX 生成、三遍精读模板、张量维度拆解与最小 PyTorch 复现 |
-| [`ai-flashcard-forge/`](./ai-flashcard-forge) | **期末闪卡 & 错题工坊** | 一键生成 `.deck.json` + Anki 2.1.54+ `.tsv` + 100% 离线 KaTeX 交互式刷题网页三件套，支持完形填空/分步推导与高危错题急救导出 |
-| [`ai-math-visualizer/`](./ai-math-visualizer) | **AI 算法与公式可视化** | 借助 Matplotlib / SymPy / 零依赖交互 HTML 绘制优化轨迹、Attention 维度流、SVM 间隔与搜索树 |
+安装 [Node.js](https://nodejs.org/) 20+，推荐 22 或 24。无需安装 npm 依赖、填写密钥或连接工作台。
 
-插件市场索引位于 [`.agents/plugins/marketplace.json`](./.agents/plugins/marketplace.json)。
-
----
-
-## 内置 MCP 服务 · `ai-study-tools` (v1.1)
-
-[`ai-finals-coach/runtime/ai-study-mcp.mjs`](./ai-finals-coach/runtime/ai-study-mcp.mjs) 仅使用 Node.js 内置标准库（Node.js 20+，零 `npm` 第三方依赖），通过 stdio JSON-RPC 提供 6 项工具：
-
-| 工具名 | 作用 | 外部依赖 |
-| :--- | :--- | :--- |
-| `arxiv_search` | 调用官方 arXiv Atom API 检索论文并返回标准 BibTeX | 联网（Node 内置 `fetch`） |
-| `arxiv_get_paper` | 按 arXiv ID 拉取元数据、BibTeX 并可选下载 PDF | 联网（Node 内置 `fetch`） |
-| `wikipedia_lookup` | 查询中文/英文维基百科概念定义与关联词条 | 联网（Node 内置 `fetch`） |
-| `study_material_extract` | 提取 `.md` / `.txt` / `.tex` / `.py` / `.csv` / `.ipynb` 及 `.pdf` / `.pptx` / `.docx` 讲义结构 | `.pdf`/`.pptx`/`.docx` 需 Python 3 与 `pypdf` / `python-pptx` / `python-docx` |
-| `flashcard_deck_build` | 同步生成 `.deck.json`（确定性卡片 ID）+ Anki 2.1.54+ 元数据头 `.tsv` + 100% 离线 KaTeX `.html`，支持 `basic` / `cloze` / `derivation` 题型、`hint` / `steps` / `sourceRef` 与工作台直链 | 零依赖 |
-| `mistake_log_manage` | 管理持久化错题本（`mistakes.json` + 带课程统计表的 `mistakes.md`），支持 `list` / `stats` / `add` / `update_mastery` / `delete` / `export_flashcards`（一键将高危错题打包为 FSRS 急救牌组）及 `tags` / `source` / `cardId` 追踪 | 零依赖 |
-
-### v1.1 升级亮点 · What's New in v1.1
-
-- **FSRS-5 工作台无损同步**：`flashcard_deck_build` 新增 `.deck.json` 伴生文件并采用基于 `deck + front` 的确定性卡片 ID，重复更新牌组时不会丢失 [**AI 期末冲刺工作台**](https://github.com/jjh-python667/ai-finals-workbench) 中已积累的 FSRS-5 记忆参数。
-- **完形填空与数学分步推导**：支持 `cardType: "basic" | "cloze" | "derivation"`、`{{c1::答案::提示}}` 挖空、`steps` 逐行渐进展开、`hint` 提示与 `sourceRef` 溯源，并生成带 Anki 2.1.54+ 自动导入头的 `.tsv`。
-- **100% 离线 KaTeX 单页 HTML**：生成的 `.html` 移除外部 CDN 强依赖，优先加载工作台本地离线 KaTeX 资源（`../app/vendor/katex/`）并提供顶栏直达 `http://127.0.0.1:18777/#deck=<slug>`。
-- **高危错题一键急救**：`mistake_log_manage` 新增 `action: "export_flashcards"`，按课程与 `maxMastery` 筛选高危错题自动生成三件套急救牌组。
-- **跨进程原子文件锁**：新增共享模块 [`ai-finals-coach/runtime/study-files.mjs`](./ai-finals-coach/runtime/study-files.mjs)（`withStudyLock` + `writeBatch` 批量暂存与回滚），确保 MCP 与本地工作台并发写入 `mistakes.json` / 闪卡文件时零损坏。
-
----
-
-## 快速开始 · Quick Start
-
-### 1. 环境要求
-
-- **Node.js 20+**（用于运行 `ai-study-mcp.mjs`）
-- **Python 3.9+**（可选，仅在解析 `.pdf` / `.pptx` / `.docx` 或数学验算/绘图时需要）：
-  ```bash
-  pip install pypdf python-pptx python-docx sympy numpy matplotlib
-  ```
-
-### 2. 配置学习资料目录（可选联动工作台）
-
-通过环境变量 `AI_STUDY_ROOT` 指定讲义、闪卡与错题本存储目录（建议指向本地克隆的 [`ai-finals-workbench`](https://github.com/jjh-python667/ai-finals-workbench) 根目录）；未设置时自动回退到同级工作区 `Study/` 或 `~/AIStudyWorkspace`。
-
-```powershell
-$env:AI_STUDY_ROOT = "$HOME\ai-finals-workbench"
-```
-
-### 3. 本地自检与冒烟测试
-
-运行内置零网络依赖冒烟测试（验证所有插件 manifest JSON、`initialize` / `ping` / `tools/list`、`study_material_extract`、`flashcard_deck_build` 三件套与 `cloze`/`derivation`、以及 `mistake_log_manage` 含 `export_flashcards` 全生命周期）：
-
-```bash
+```sh
+git clone https://github.com/jjh-python667/AIStudyPlugins.git
+cd AIStudyPlugins
+node scripts/check-manifests.mjs
 node scripts/smoke-test.mjs
 ```
 
----
+看到 `AIStudyPlugins smoke-test PASSED` 即完成自检。测试使用临时目录，核对六个工具的名称和顺序，实际调用讲义抽取、制卡和错题管理。三个联网工具不会发出请求。
 
-## 目录结构
+## 接入客户端
 
-```text
-AIStudyPlugins/
-├── .agents/plugins/marketplace.json
-├── ai-finals-coach/
-│   ├── .codex-plugin/plugin.json
-│   ├── .mcp.json
-│   ├── assets/icon.svg
-│   ├── runtime/
-│   │   ├── ai-study-mcp.mjs
-│   │   └── study-files.mjs
-│   └── skills/ai-finals-coach/SKILL.md
-├── ai-flashcard-forge/
-├── ai-math-visualizer/
-├── ai-paper-reader/
-├── scripts/smoke-test.mjs
-├── LICENSE
-└── README.md
+支持本地插件市场的客户端可从 [marketplace.json](.agents/plugins/marketplace.json) 发现四个插件。只需要 MCP 时，在支持 **stdio** 的客户端设置以下参数。
+
+| 选项 | 填写内容 |
+| --- | --- |
+| 服务名 | `ai-study-tools` |
+| 命令 | `node` |
+| 工作目录 | 本仓库下 `ai-finals-coach` 的绝对路径 |
+| 参数 | `./runtime/ai-study-mcp.mjs`，不支持工作目录时改为该文件的绝对路径 |
+| 数据目录 | `AI_STUDY_ROOT`，建议显式设为工作台根目录，或一个单独的可写目录 |
+| 可选的工作台代码 | `AI_STUDY_WORKBENCH`，只填写受信任的工作台仓库根目录，用于加载增强版讲义解析模块 |
+
+从仓库根目录也可以执行 `node ai-finals-coach/runtime/ai-study-mcp.mjs`。服务通过标准输入输出接收 JSON-RPC，启动后等待消息。它不占用 HTTP 端口。
+
+| 插件 | 示例请求 |
+| --- | --- |
+| [期末冲刺教练](ai-finals-coach) | 从这份讲义提取核心考点，按章节逐题抽问 |
+| [论文精读与复现](ai-paper-reader) | 找到论文的实验设置，标注核心公式的张量维度 |
+| [闪卡与错题工坊](ai-flashcard-forge) | 将易错概念做成完形填空，为推导题加逐步提示 |
+| [算法与公式可视化](ai-math-visualizer) | 画出梯度下降轨迹，比较两种学习率 |
+
+## 六个工具
+
+| 顺序 | 工具名 | 主要用途 | 运行条件 |
+| --- | --- | --- | --- |
+| 1 | `arxiv_search` | 检索论文并返回 BibTeX | 联网访问 arXiv |
+| 2 | `arxiv_get_paper` | 读取元数据，可选下载 PDF | 联网访问 arXiv |
+| 3 | `wikipedia_lookup` | 查询中英文概念与相关词条 | 联网访问维基百科 |
+| 4 | `study_material_extract` | 读取文本、Markdown、Notebook 或讲义 | 文档格式另需 Python |
+| 5 | `flashcard_deck_build` | 生成 JSON 牌组、Anki TSV 和本地 HTML | 离线可用，公式排版需本地 KaTeX |
+| 6 | `mistake_log_manage` | 记录、统计、更新熟练度或导出错题卡 | 离线可用 |
+
+### 试做一张卡
+
+在客户端调用 `flashcard_deck_build`，传入以下参数。
+
+```json
+{
+  "deckName": "Attention",
+  "course": "深度学习",
+  "cards": [
+    {
+      "cardType": "cloze",
+      "front": "缩放点积注意力除以 {{c1::$\\sqrt{d_k}$::缩放系数}}。",
+      "back": "控制点积方差，避免 softmax 饱和。",
+      "tags": ["Transformer"]
+    }
+  ]
+}
 ```
 
----
+在 `flashcards/` 中查看生成的 `Attention.deck.json`、`Attention.tsv` 和 `Attention.html`。支持 `basic`、`cloze`、`derivation` 三种卡型。保留卡片 ID 可让工作台在修正答案后继续使用原来的复习记录。
 
-## License
+## 工作台联动
 
-[MIT](./LICENSE)
+```mermaid
+flowchart LR
+  A[客户端与学习插件] <-->|stdio| B[ai-study-tools]
+  B --> C[讲义抽取]
+  C --> D[制卡]
+  D --> E[flashcards]
+  B <--> F[错题本]
+  F -->|导出高危错题| D
+  E <--> G[AI 期末冲刺工作台]
+  G <--> F
+  G --> H[FSRS 复习进度]
+```
+
+假设两个仓库并排克隆，在本仓库根目录运行以下命令。它们只设置当前终端及子进程的环境。图形客户端请在 MCP 服务配置中填写相同的绝对路径并重启服务。
+
+```powershell
+$env:AI_STUDY_ROOT = (Resolve-Path ..\ai-finals-workbench).Path
+$env:AI_STUDY_WORKBENCH = $env:AI_STUDY_ROOT
+node scripts/smoke-test.mjs
+```
+
+```sh
+export AI_STUDY_ROOT="$(cd ../ai-finals-workbench && pwd)"
+export AI_STUDY_WORKBENCH="$AI_STUDY_ROOT"
+node scripts/smoke-test.mjs
+```
+
+联动测试额外显示 `Paired MCP/workbench`。两端共用[写锁和批量写入模块](ai-finals-coach/runtime/study-files.mjs)，测试仍在临时目录完成。实际使用时，在工作台目录运行 `node app/server.mjs`，访问 [127.0.0.1:18777](http://127.0.0.1:18777)。用 `mistake_log_manage` 传入 `{"action":"export_flashcards","maxMastery":2}` 可以导出高危错题。
+
+## 常见问题
+
+**找不到生成的卡片？** 检查工具返回的文件路径与工作台目录。未设置 `AI_STUDY_ROOT` 时，兼容旧的 `Apps/AIStudyPlugins` 与 `Study` 并列布局，找不到该目录时回退到 `~/AIStudyWorkspace`。新克隆建议明确设置路径，避免依赖目录命名。
+
+**离线 HTML 只有公式源码？** 页面使用相对路径 `../app/vendor/katex/`。把牌组放到工作台的 `flashcards/` 下即可使用随工作台分发的字体和脚本，不会请求外部 CDN。
+
+**无法解析 PDF、PPTX 或 DOCX？** 安装 Python 3。Windows 运行 `py -3 -m pip install pypdf python-pptx python-docx`，macOS/Linux 在虚拟环境中运行 `python3 -m pip install pypdf python-pptx python-docx`。数学验算与绘图另按需要安装 SymPy、NumPy 或 Matplotlib。
+
+[MIT 许可](LICENSE) · [CI 配置](.github/workflows/ci.yml)

@@ -1,6 +1,6 @@
 {
   "name": "ai-math-visualizer",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "AI 算法与数学公式可视化图解工坊：将反向传播计算图、Transformer Attention 维度流、SVM 最大间隔、优化器轨迹、概率分布、MDP 值迭代与 A* 搜索树画成高清 PNG / 交互 HTML 图解。",
   "skills": "./skills/",
   "interface": {

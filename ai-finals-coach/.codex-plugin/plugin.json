@@ -1,6 +1,6 @@
 {
   "name": "ai-finals-coach",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "人工智能专业期末冲刺教练：支持 PDF/PPTX/Notebook 讲义自动拆解考点、苏格拉底式逐题抽背、Python SymPy/NumPy 强制数学验算、arXiv 检索、交互闪卡生成与错题本管理。",
   "mcpServers": "./.mcp.json",
   "skills": "./skills/",

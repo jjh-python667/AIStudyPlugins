@@ -1,6 +1,6 @@
 {
   "name": "ai-flashcard-forge",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "期末闪卡与错题复刷工坊：将讲义、笔记和错题一键转成支持 KaTeX 数学公式的离线交互式刷题网页 + Anki 标准 .tsv 牌组，联动错题本实现考前高危知识点精准复刷。",
   "skills": "./skills/",
   "interface": {

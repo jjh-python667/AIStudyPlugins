@@ -25,23 +25,21 @@ const WORKBENCH_BASE_URL = "http://127.0.0.1:18777";
 const VALID_CARD_TYPES = new Set(["basic", "cloze", "derivation"]);
 const SCRIPT_DIR = path.dirname(fileURLToPath(import.meta.url));
 const WORKSPACE_STUDY_FALLBACK = path.resolve(SCRIPT_DIR, "..", "..", "..", "..", "Study");
-const FIXED_STUDY_FALLBACK = "D:\\Codex\\Workspace\\Study";
-const DEFAULT_STUDY_ROOT =
-  process.env.AI_STUDY_ROOT ||
-  (existsSync(FIXED_STUDY_FALLBACK)
-    ? FIXED_STUDY_FALLBACK
-    : existsSync(WORKSPACE_STUDY_FALLBACK)
-      ? WORKSPACE_STUDY_FALLBACK
-      : path.join(os.homedir(), "AIStudyWorkspace"));
+// Keep the legacy Apps/AIStudyPlugins + Study layout portable.
+const DEFAULT_STUDY_ROOT = process.env.AI_STUDY_ROOT ||
+  (existsSync(WORKSPACE_STUDY_FALLBACK) ? WORKSPACE_STUDY_FALLBACK : path.join(os.homedir(), "AIStudyWorkspace"));
 
 function ensureDir(dir) {
   mkdirSync(dir, { recursive: true });
 }
 
 // Only load code from the installed workbench, never from a tool argument or a data root.
-const parserPath = [WORKSPACE_STUDY_FALLBACK, FIXED_STUDY_FALLBACK]
-  .map(root => path.join(root, "app", "lib", "parsers.mjs")).find(file => existsSync(file));
-const workbench = parserPath ? await import(pathToFileURL(parserPath).href) : null;
+const installedRoot = process.env.AI_STUDY_WORKBENCH || WORKSPACE_STUDY_FALLBACK;
+const parserPath = path.resolve(installedRoot, "app", "lib", "parsers.mjs");
+if (process.env.AI_STUDY_WORKBENCH && !existsSync(parserPath)) {
+  throw new Error("AI_STUDY_WORKBENCH must point to a trusted ai-finals-workbench checkout (missing app/lib/parsers.mjs).");
+}
+const workbench = existsSync(parserPath) ? await import(pathToFileURL(parserPath).href) : null;
 
 function sanitizeSlug(name) {
   const cleaned = String(name || "deck")
@@ -325,6 +323,13 @@ print(json.dumps({"meta": meta, "text": "\\n\\n".join(chunks)}, ensure_ascii=Fal
       timeout: 45_000,
       maxBuffer: 20 * 1024 * 1024,
       windowsHide: true,
+    }).catch(error => {
+      if (error.code === "ENOENT" || /ModuleNotFoundError|ImportError/.test(error.stderr || "")) {
+        const python = process.platform === "win32" ? "py -3" : "python3";
+        throw new Error("Document extraction requires Python 3 and its readers. Run: " +
+          python + " -m pip install pypdf python-pptx python-docx");
+      }
+      throw error;
     });
     const parsed = JSON.parse(stdout);
     const text = parsed.text || "";
